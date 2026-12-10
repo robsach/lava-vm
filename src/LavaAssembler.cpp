@@ -1,4 +1,4 @@
-#include "LoomAssembler.hpp"
+#include "LavaAssembler.hpp"
 #include <cctype>
 #include <cstdint>
 #include <iostream>
@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <vector>
 
-std::vector<int32_t> LoomAssembler::assemble(const std::string &source) {
+std::vector<int32_t> LavaAssembler::assemble(const std::string &source) {
     labels_.clear();
     std::vector<int32_t> program;
 
@@ -65,11 +65,11 @@ std::vector<int32_t> LoomAssembler::assemble(const std::string &source) {
     return program;
 };
 
-bool LoomAssembler::isInstruction(const std::string &str) const {
+bool LavaAssembler::isInstruction(const std::string &str) const {
     return opMap_.find(str) != opMap_.end();
 }
 
-bool LoomAssembler::isNumber(const std::string &str) const {
+bool LavaAssembler::isNumber(const std::string &str) const {
     // Allow one unary minus
     int startIx = 0;
     if (str[startIx] == '-') {
@@ -89,7 +89,7 @@ bool LoomAssembler::isNumber(const std::string &str) const {
     return true;
 };
 
-bool LoomAssembler::isLabelDefinition(const std::string &str) const {
+bool LavaAssembler::isLabelDefinition(const std::string &str) const {
     int startIx = 0;  // String index to check from
     // Label definitions must start with ':'
     if (str[startIx] != ':')
@@ -115,6 +115,6 @@ bool LoomAssembler::isLabelDefinition(const std::string &str) const {
     return true;
 };
 
-bool LoomAssembler::isLabelReference(const std::string &str) const {
+bool LavaAssembler::isLabelReference(const std::string &str) const {
     return labels_.find(str) != labels_.end();
 }

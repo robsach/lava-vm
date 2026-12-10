@@ -1,6 +1,6 @@
-# LoomVM
+# Lava
 
-Loom is a stack-based virtual machine written in C++.
+Lava is a stack-based virtual machine written in C++.
 
 # Instructions
 

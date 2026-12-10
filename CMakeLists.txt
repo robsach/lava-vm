@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(loom_vm)
+project(lava_vm)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 20)
 include_directories(include)
 
 # Only list the files that need to be compiled (.cpp files)
-add_executable(loom_vm 
+add_executable(lava_vm 
     src/main.cpp
-    src/LoomVM.cpp
+    src/LavaVM.cpp
 )

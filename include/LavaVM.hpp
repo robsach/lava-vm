@@ -5,7 +5,7 @@
 #include <unordered_map>
 #include <vector>
 
-class LoomVM {
+class LavaVM {
   public:
     bool loadProgram(const std::vector<int32_t> &program);
     bool run();

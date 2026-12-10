@@ -1,4 +1,4 @@
-#include "LoomVM.hpp"
+#include "LavaVM.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
@@ -9,7 +9,7 @@
 #include <unordered_map>
 #include <vector>
 
-bool LoomVM::loadProgram(const std::vector<int32_t> &program) {
+bool LavaVM::loadProgram(const std::vector<int32_t> &program) {
     // Do not load if currently running
     if (isRunning_)
         return false;
@@ -22,7 +22,7 @@ bool LoomVM::loadProgram(const std::vector<int32_t> &program) {
     return true;
 }
 
-bool LoomVM::run() {
+bool LavaVM::run() {
     isRunning_ = true;
     bool isHaltReached = false;
 
@@ -199,14 +199,14 @@ bool LoomVM::run() {
     return isHaltReached;
 }
 
-void LoomVM::dumpStack() const {
+void LavaVM::dumpStack() const {
     std::cout << "Stack Dump" << std::endl;
     for (int32_t i = 0; i < stack_.size(); i++) {
         std::cout << i << ": " << stack_[i] << std::endl;
     }
 }
 
-void LoomVM::loadFromFile(const std::string &filename) {
+void LavaVM::loadFromFile(const std::string &filename) {
     std::ifstream fileStream(filename);
 
     // Ensure file opened successfully
@@ -238,23 +238,23 @@ void LoomVM::loadFromFile(const std::string &filename) {
     }
 }
 
-const std::unordered_map<std::string, LoomVM::Op> &LoomVM::getOpcodeMap() {
-    static const std::unordered_map<std::string, LoomVM::Op> opcodeMap = {
+const std::unordered_map<std::string, LavaVM::Op> &LavaVM::getOpcodeMap() {
+    static const std::unordered_map<std::string, LavaVM::Op> opcodeMap = {
 
-        {"HLT", LoomVM::Op::HLT}, {"PSH", LoomVM::Op::PSH},
-        {"DUP", LoomVM::Op::DUP}, {"ADD", LoomVM::Op::ADD},
-        {"SUB", LoomVM::Op::SUB}, {"MUL", LoomVM::Op::MUL},
-        {"DIV", LoomVM::Op::DIV}, {"MOD", LoomVM::Op::MOD},
-        {"PRN", LoomVM::Op::PRN}, {"EQ", LoomVM::Op::EQ},
-        {"GT", LoomVM::Op::GT},   {"LT", LoomVM::Op::LT},
-        {"GEQ", LoomVM::Op::GEQ}, {"LEQ", LoomVM::Op::LEQ},
-        {"JMP", LoomVM::Op::JMP}, {"JZ", LoomVM::Op::JZ},
-        {"JNZ", LoomVM::Op::JNZ},
+        {"HLT", LavaVM::Op::HLT}, {"PSH", LavaVM::Op::PSH},
+        {"DUP", LavaVM::Op::DUP}, {"ADD", LavaVM::Op::ADD},
+        {"SUB", LavaVM::Op::SUB}, {"MUL", LavaVM::Op::MUL},
+        {"DIV", LavaVM::Op::DIV}, {"MOD", LavaVM::Op::MOD},
+        {"PRN", LavaVM::Op::PRN}, {"EQ", LavaVM::Op::EQ},
+        {"GT", LavaVM::Op::GT},   {"LT", LavaVM::Op::LT},
+        {"GEQ", LavaVM::Op::GEQ}, {"LEQ", LavaVM::Op::LEQ},
+        {"JMP", LavaVM::Op::JMP}, {"JZ", LavaVM::Op::JZ},
+        {"JNZ", LavaVM::Op::JNZ},
     };
     return opcodeMap;
 }
 
-int32_t LoomVM::fetch() {
+int32_t LavaVM::fetch() {
     // Halt if nothing left to fetch
     if (pc_ >= program_.size()) {
         std::cerr << "Error: Program ended unexpectedly." << std::endl;
@@ -265,7 +265,7 @@ int32_t LoomVM::fetch() {
     return program_[pc_++];
 }
 
-void LoomVM::push(int32_t const val) {
+void LavaVM::push(int32_t const val) {
     if (!isRunning_)
         return;
     // Halt if stack full
@@ -277,7 +277,7 @@ void LoomVM::push(int32_t const val) {
     stack_.push_back(val);
 }
 
-int32_t LoomVM::pop() {
+int32_t LavaVM::pop() {
     if (!isRunning_)
         return 0;
     if (stack_.empty()) {
